@@ -1,20 +1,17 @@
 export default ({ env }) => ({
   auth: {
     secret: env('ADMIN_JWT_SECRET'),
+    // opcional:
+    // options: { expiresIn: env('ADMIN_JWT_EXPIRES', '7d') },
   },
+
   apiToken: {
+    // Obrigatório: lê de API_TOKEN_SALT no .env
     salt: env('API_TOKEN_SALT'),
   },
-  transfer: {
-    token: {
-      salt: env('TRANSFER_TOKEN_SALT'),
-    },
-  },
-  secrets: {
-    encryptionKey: env('ENCRYPTION_KEY'),
-  },
-  flags: {
-    nps: env.bool('FLAG_NPS', true),
-    promoteEE: env.bool('FLAG_PROMOTE_EE', true),
+
+  app: {
+    // garante que app.keys venha do env (se você usa APP_KEYS)
+    keys: env.array('APP_KEYS', []),
   },
 });
